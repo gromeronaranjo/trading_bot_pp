@@ -1,6 +1,9 @@
+import os
 import torch
 from models.stockformer import *
 from dataclasses import dataclass
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 @dataclass
@@ -73,7 +76,7 @@ config = StockFormerConfig()
 
 stockformer = StockFormer(config)
 
-checkpoint_dir = "/Users/gromeronaranjo/Desktop/personal_project/logs/checkpoints/best.pt"
+checkpoint_dir = os.path.join(ROOT, "logs/checkpoints/best.pt")
 
 stockformer.load_state_dict(
     torch.load(checkpoint_dir, map_location="cpu")
@@ -83,10 +86,10 @@ stockformer.eval()
 
 split = 0.3
 
-data_x_dir = "/Users/gromeronaranjo/Desktop/personal_project/data/X.pt"
-x_dir = "/Users/gromeronaranjo/Desktop/personal_project/data/latent_model_x.pt"
-low_y_dir = "/Users/gromeronaranjo/Desktop/personal_project/data/latent_model_low_y.pt"
-high_y_dir = "/Users/gromeronaranjo/Desktop/personal_project/data/latent_model_high_y.pt"
+data_x_dir = os.path.join(ROOT, "data/X.pt")
+x_dir = os.path.join(ROOT, "data/latent_model_x.pt")
+low_y_dir = os.path.join(ROOT, "data/latent_model_low_y.pt")
+high_y_dir = os.path.join(ROOT, "data/latent_model_high_y.pt")
 
 x_tensor, low_y_tensor, high_y_tensor = process(
     stockformer,

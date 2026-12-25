@@ -1,3 +1,4 @@
+import os
 import math
 import random
 import torch
@@ -5,6 +6,8 @@ from tqdm import tqdm
 from dataclasses import dataclass
 from models.stockformer import *
 from models.latentdynamics import *
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 @dataclass
@@ -333,8 +336,8 @@ def predict(X, TE, starting_money, amounts, simulations, max_depth):
     stockformer = StockFormer(stockformer_config).to(device)
     latent_model = LatentDynamicsModel(latent_config).to(device)
 
-    stockformer.load_state_dict(torch.load("/Users/gromeronaranjo/Desktop/personal_project/logs/checkpoints/best.pt", map_location=device))
-    latent_model.load_state_dict(torch.load("/Users/gromeronaranjo/Desktop/personal_project/logs/checkpoints/latent_dynamics_best.pt", map_location=device))
+    stockformer.load_state_dict(torch.load(os.path.join(ROOT, "logs/checkpoints/best.pt"), map_location=device))
+    latent_model.load_state_dict(torch.load(os.path.join(ROOT, "logs/checkpoints/latent_dynamics_best.pt"), map_location=device))
 
     stockformer.eval()
     latent_model.eval()

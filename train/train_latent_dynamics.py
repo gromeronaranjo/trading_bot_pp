@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import torch.optim as optim
 from models.latentdynamics import *
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 
 @dataclass
 class LatentDynamicsConfig:
@@ -60,17 +62,17 @@ device = torch.device(
 )
 
 latent_model_x = torch.load(
-    "/Users/gromeronaranjo/Desktop/personal_project/data/latent_model_x.pt",
+    os.path.join(ROOT, "data/latent_model_x.pt"),
     map_location="cpu"
 )
 
 latent_model_low_y = torch.load(
-    "/Users/gromeronaranjo/Desktop/personal_project/data/latent_model_low_y.pt",
+    os.path.join(ROOT, "data/latent_model_low_y.pt"),
     map_location="cpu"
 )
 
 latent_model_high_y = torch.load(
-    "/Users/gromeronaranjo/Desktop/personal_project/data/latent_model_high_y.pt",
+    os.path.join(ROOT, "data/latent_model_high_y.pt"),
     map_location="cpu"
 )
 
@@ -92,7 +94,7 @@ optimizer = optim.AdamW(
     lr=config.learning_rate
 )
 
-logs_directory = "/Users/gromeronaranjo/Desktop/personal_project/logs"
+logs_directory = os.path.join(ROOT, "logs")
 checkpoint_directory = os.path.join(logs_directory, "checkpoints")
 
 os.makedirs(checkpoint_directory, exist_ok=True)

@@ -1,8 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.sqlite
+.env
+.venv/
 data/
 logs/
-
-__pycache__/
-*.py[cod]
-
-.DS_Store
-**/.DS_Store
+*.pt

@@ -1,5 +1,8 @@
+import os
 import pandas as pd
 import torch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 df = pd.read_parquet("data/stockformer_raw.parquet")
 df["datetime"] = pd.to_datetime(df["datetime"])
@@ -221,10 +224,10 @@ Y_classifier = torch.stack(
     dim=2
 )
 
-torch.save(X, "/Users/gromeronaranjo/Desktop/personal_project/data/X.pt")
-torch.save(Y_regression, "/Users/gromeronaranjo/Desktop/personal_project/data/Y_regression.pt")
-torch.save(Y_classifier, "/Users/gromeronaranjo/Desktop/personal_project/data/Y_classifier.pt")
-torch.save(TE, "/Users/gromeronaranjo/Desktop/personal_project/data/TE.pt")
+torch.save(X, os.path.join(ROOT, "data/X.pt"))
+torch.save(Y_regression, os.path.join(ROOT, "data/Y_regression.pt"))
+torch.save(Y_classifier, os.path.join(ROOT, "data/Y_classifier.pt"))
+torch.save(TE, os.path.join(ROOT, "data/TE.pt"))
 
 print("x:", X.shape)
 print("y regression:", Y_regression.shape)

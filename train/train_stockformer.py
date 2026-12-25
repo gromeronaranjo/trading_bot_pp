@@ -9,7 +9,7 @@ from google.colab import drive
 
 drive.mount("/content/drive")
 
-project_directory = "/content/drive/MyDrive/personal_project"
+project_directory = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(project_directory)
 
 from models.stockformer import *
