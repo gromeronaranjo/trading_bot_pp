@@ -22,7 +22,7 @@ A PyTorch implementation of the Stockformer architecture for 23 large US stocks,
 
 ## Known limitations
 
-* The best checkpoint is chosen by test accuracy instead of validation accuracy, so test figures are optimistic.
+* The model trains on the training period only, but the best checkpoint is picked by test accuracy instead of validation accuracy, so test figures are optimistic.
 * No fees or slippage are modelled.
 * The script that downloaded the raw price file is not in this repository.
 
